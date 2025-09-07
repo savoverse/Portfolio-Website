@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Muzammil Ahmed Portfolio — Footer</title>
+  <style>
+    :root{ --bg:#0b0f14; --card:#0f1720; --accent:#22d3ee; --muted:#a7b0be; --text:#e6eef7; }
+    *{box-sizing:border-box}
+    body{ margin:0; font-family:system-ui, -apple-system, 'Segoe UI', Roboto, Arial; background:var(--bg); color:var(--text); display:flex; flex-direction:column; min-height:100vh; }
+
+    main{ flex:1; }
+
+    /* Footer */
+    footer{ background:var(--card); border-top:1px solid rgba(255,255,255,.06); margin-top:auto; }
+    .footer-grid{ max-width:1100px; margin:auto; padding:16px 20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; }
+    .copyright{ color:var(--muted); font-size:14px; }
+    .footer-links{ display:flex; gap:14px; flex-wrap:wrap; }
+    .footer-links a{ color:var(--muted); text-decoration:none; font-size:14px; padding:6px 10px; border-radius:8px; }
+    .footer-links a:hover{ color:var(--text); background:rgba(255,255,255,.05); }
+  </style>
+</head>
+<body>
+
+  <main>
+    <section style="padding:40px; text-align:center;">
+      <h1>Demo Content</h1>
+      <p>Scroll down to see footer 👇</p>
+    </section>
+  </main>
+
+  <!-- Footer only -->
+  <footer>
+    <div class="footer-grid">
+      <div class="copyright" id="copyright"></div>
+      <div class="footer-links">
+        <a href="#privacy">Privacy</a>
+        <a href="#terms">Terms</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // auto year update
+    document.addEventListener("DOMContentLoaded", () => {
+      const year = new Date().getFullYear();
+      document.getElementById("copyright").innerHTML =
+        `© ${year} <strong>Muzammil Ahmed Portfolio</strong> — All rights reserved.`;
+    });
+  </script>
+</body>
+</html>

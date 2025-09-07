@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>UI Components Kit — HTML · CSS · JS</title>
+  <style>
+    /* -----------------------
+       Design tokens
+       ----------------------- */
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#60a5fa;
+      --accent-2:#7c3aed;
+      --glass: rgba(255,255,255,0.04);
+      --radius:12px;
+      --gap:16px;
+      --maxw:1100px;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; background:linear-gradient(180deg,#071029 0%, #081426 60%); color:#e6eef8}
+    .wrap{max-width:var(--maxw);margin:32px auto;padding:24px;}
+
+    /* -----------------------
+       Layout
+       ----------------------- */
+    header{display:flex;align-items:center;gap:16px;justify-content:space-between;margin-bottom:20px}
+    .logo{display:flex;gap:12px;align-items:center}
+    .logo .mark{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:700}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 10px;border-radius:8px}
+    nav a:hover{color:var(--accent);background:rgba(255,255,255,0.02)}
+
+    main{display:grid;grid-template-columns:1fr 320px;gap:20px}
+    .panel{background:var(--card);padding:18px;border-radius:var(--radius);box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+
+    /* -----------------------
+       Components grid
+       ----------------------- */
+    .components-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--gap)}
+
+    /* -----------------------
+       Buttons
+       ----------------------- */
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:0;background:var(--glass);color:inherit;cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#021124}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04)}
+    .btn.small{padding:6px 8px;font-size:13px}
+
+    /* -----------------------
+       Card
+       ----------------------- */
+    .card{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+    .card h4{margin:0 0 8px 0}
+    .meta{font-size:13px;color:var(--muted)}
+
+    /* -----------------------
+       Forms
+       ----------------------- */
+    .field{display:flex;flex-direction:column;gap:6px}
+    input[type=text], input[type=email], textarea, select{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit}
+    label{font-size:13px;color:var(--muted)}
+
+    /* -----------------------
+       Avatar & chips
+       ----------------------- */
+    .avatar{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#a78bfa,#60a5fa);display:inline-grid;place-items:center;font-weight:700}
+    .chip{display:inline-flex;gap:8px;align-items:center;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02)}
+
+    /* -----------------------
+       Modal (hidden by default)
+       ----------------------- */
+    .modal-backdrop{position:fixed;inset:0;background:linear-gradient(180deg,rgba(2,6,23,0.6),rgba(2,6,23,0.8));display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{width:720px;max-width:100%;background:var(--card);padding:18px;border-radius:14px}
+
+    /* -----------------------
+       Tabs
+       ----------------------- */
+    .tabs{display:flex;gap:10px;background:transparent;padding:8px;border-radius:10px}
+    .tabs button{background:transparent;border:0;padding:8px 12px;border-radius:8px;color:var(--muted);cursor:pointer}
+    .tabs button.active{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#021124}
+
+    /* -----------------------
+       Accordion
+       ----------------------- */
+    .acc-item{border-radius:10px;overflow:hidden}
+    .acc-header{display:flex;justify-content:space-between;padding:10px;border:1px solid rgba(255,255,255,0.03);cursor:pointer}
+    .acc-body{padding:10px;border-top:1px solid rgba(255,255,255,0.03);display:none}
+
+    /* -----------------------
+       Tooltip (simple)
+       ----------------------- */
+    [data-tooltip]{position:relative}
+    [data-tooltip]:hover::after{content:attr(data-tooltip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);background:#071024;padding:6px 8px;border-radius:6px;font-size:12px;color:var(--muted);white-space:nowrap}
+
+    /* -----------------------
+       Table
+       ----------------------- */
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:8px;text-align:left;border-bottom:1px dashed rgba(255,255,255,0.03);font-size:14px}
+    th{color:var(--muted);font-weight:600}
+
+    /* -----------------------
+       Right column (preview + helpers)
+       ----------------------- */
+    .right-col{display:flex;flex-direction:column;gap:12px}
+
+    /* -----------------------
+       Utilities
+       ----------------------- */
+    .row{display:flex;gap:12px;align-items:center}
+    .stack{display:flex;flex-direction:column;gap:12px}
+    .muted{color:var(--muted)}
+
+    /* Responsive
+    -------------------------------------------------- */
+    @media (max-width:980px){main{grid-template-columns:1fr} .right-col{order:2}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <div class="mark">UI</div>
+        <div>
+          <div style="font-weight:700">Components Kit</div>
+          <div style="font-size:13px;color:var(--muted)">HTML · CSS · Vanilla JS</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#">Docs</a>
+        <a href="#">Examples</a>
+        <a href="#" id="openModal">Open Modal</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+          <div>
+            <h2 style="margin:0">Components Playground</h2>
+            <div class="meta">Copy, tweak and drop into your projects.</div>
+          </div>
+          <div class="row">
+            <button class="btn ghost" id="btnToast">Show toast</button>
+            <button class="btn primary" id="btnPrimary">Primary</button>
+          </div>
+        </div>
+
+        <div class="components-grid">
+
+          <!-- Buttons -->
+          <div class="card">
+            <h4>Buttons</h4>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn primary">Primary</button>
+              <button class="btn ghost">Ghost</button>
+              <button class="btn small">Small</button>
+              <button class="btn" data-tooltip="I am a tooltip">With tooltip</button>
+            </div>
+          </div>
+
+          <!-- Form fields -->
+          <div class="card">
+            <h4>Form fields</h4>
+            <div class="field">
+              <label>Full name</label>
+              <input type="text" placeholder="Jane Doe">
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input type="email" placeholder="you@domain.com">
+            </div>
+            <div class="field">
+              <label>Message</label>
+              <textarea rows="3" placeholder="Write something..."></textarea>
+            </div>
+            <div style="margin-top:8px">
+              <button class="btn primary">Send</button>
+            </div>
+          </div>
+
+          <!-- Cards -->
+          <div class="card">
+            <h4>Card</h4>
+            <div style="display:flex;gap:12px;align-items:center">
+              <div class="avatar">JD</div>
+              <div>
+                <div style="font-weight:700">Jane Doe</div>
+                <div class="muted">Product Designer — janedoe@example.com</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabs -->
+          <div class="card">
+            <h4>Tabs</h4>
+            <div class="tabs" role="tablist">
+              <button class="active" data-tab-target="#tab1">Overview</button>
+              <button data-tab-target="#tab2">Settings</button>
+              <button data-tab-target="#tab3">Activity</button>
+            </div>
+            <div style="margin-top:12px">
+              <div id="tab1" class="tab-panel">Overview content — quick project summary.</div>
+              <div id="tab2" class="tab-panel" style="display:none">Settings content — toggle project options.</div>
+              <div id="tab3" class="tab-panel" style="display:none">Activity content — latest events.</div>
+            </div>
+          </div>
+
+          <!-- Accordion -->
+          <div class="card">
+            <h4>Accordion</h4>
+            <div class="acc-item">
+              <div class="acc-header">What is this?<span class="muted">+</span></div>
+              <div class="acc-body">This is a simple accordion built with vanilla JS and CSS.</div>
+            </div>
+            <div class="acc-item" style="margin-top:8px">
+              <div class="acc-header">How to use?<span class="muted">+</span></div>
+              <div class="acc-body">Copy the structure and toggle classes to show/hide content.</div>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="card" style="grid-column:span 2">
+            <h4>Table</h4>
+            <table>
+              <thead>
+                <tr><th>Name</th><th>Status</th><th>Role</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Jane</td><td>Active</td><td>Designer</td></tr>
+                <tr><td>Ali</td><td>Invited</td><td>Developer</td></tr>
+                <tr><td>Sara</td><td>Suspended</td><td>PM</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Chips & badges -->
+          <div class="card">
+            <h4>Chips & Badges</h4>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <span class="chip">Design</span>
+              <span class="chip">Frontend</span>
+              <span class="chip">UI</span>
+            </div>
+          </div>
+
+          <!-- Progress -->
+          <div class="card">
+            <h4>Progress</h4>
+            <div style="background:rgba(255,255,255,0.03);border-radius:8px;padding:6px">
+              <div style="height:10px;border-radius:8px;background:linear-gradient(90deg,var(--accent),var(--accent-2));width:60%"></div>
+            </div>
+            <div class="muted" style="margin-top:8px">60% complete</div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Right column -->
+      <aside class="right-col">
+        <div class="panel card">
+          <h4>Preview</h4>
+          <div class="muted">Use the controls above to trigger components.</div>
+          <div style="margin-top:12px" class="stack">
+            <div class="row"><div class="avatar">UI</div><div style="flex:1"><div style="font-weight:700">Component</div><div class="muted">live preview</div></div></div>
+            <div style="display:flex;gap:8px;align-items:center;margin-top:6px">
+              <button class="btn ghost" id="openDropdown">Dropdown</button>
+              <div id="dropdown" style="display:none;padding:8px;border-radius:8px;background:rgba(255,255,255,0.02);">Menu content</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel card">
+          <h4>Utilities</h4>
+          <div class="muted">Small helpers you can copy:</div>
+          <pre style="margin-top:10px;background:transparent;color:var(--muted);font-size:13px">.btn .card .tabs .acc-item</pre>
+        </div>
+
+      </aside>
+    </main>
+
+    <!-- Modal -->
+    <div id="modalBackdrop" class="modal-backdrop">
+      <div class="modal">
+        <h3>Modal title</h3>
+        <p class="muted">This is a modal. Press ESC or click outside to close.</p>
+        <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn ghost" id="closeModal">Close</button>
+          <button class="btn primary">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast container -->
+    <div id="toasts" style="position:fixed;right:20px;bottom:20px;display:flex;flex-direction:column;gap:8px;z-index:50"></div>
+
+  </div>
+
+  <script>
+    // Simple interactions for demo components
+    document.getElementById('openModal').addEventListener('click', openModal);
+    document.getElementById('closeModal').addEventListener('click', closeModal);
+    document.getElementById('modalBackdrop').addEventListener('click', function(e){ if(e.target === this) closeModal(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+
+    function openModal(e){ e.preventDefault && e.preventDefault(); document.getElementById('modalBackdrop').style.display='flex'; }
+    function closeModal(){ document.getElementById('modalBackdrop').style.display='none'; }
+
+    // Toasts
+    function showToast(msg='Saved', timeout=2800){
+      const el = document.createElement('div');
+      el.className='card';
+      el.style.padding='10px 12px';
+      el.style.minWidth='180px';
+      el.style.boxShadow='0 6px 18px rgba(2,6,23,0.6)';
+      el.textContent=msg;
+      document.getElementById('toasts').appendChild(el);
+      setTimeout(()=>{ el.style.opacity=0; el.style.transform='translateY(8px)'; setTimeout(()=>el.remove(),300) }, timeout);
+    }
+    document.getElementById('btnToast').addEventListener('click', ()=>showToast('Hello — this is a toast'));
+
+    // Tabs
+    document.querySelectorAll('.tabs button').forEach(btn => btn.addEventListener('click',function(){
+      document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+      this.classList.add('active');
+      const target = this.dataset.tabTarget;
+      document.querySelectorAll('.tab-panel').forEach(p=>p.style.display='none');
+      document.querySelector(target).style.display='block';
+    }))
+
+    // Accordion
+    document.querySelectorAll('.acc-header').forEach(h=>h.addEventListener('click', function(){
+      const body = this.nextElementSibling;
+      const isOpen = body.style.display === 'block';
+      document.querySelectorAll('.acc-body').forEach(b=>b.style.display='none');
+      body.style.display = isOpen ? 'none' : 'block';
+    }));
+
+    // Dropdown
+    const openDropdown = document.getElementById('openDropdown');
+    const dropdown = document.getElementById('dropdown');
+    openDropdown.addEventListener('click', ()=> dropdown.style.display = (dropdown.style.display==='none' || dropdown.style.display==='') ? 'block' : 'none');
+    document.addEventListener('click', (e)=>{ if(!openDropdown.contains(e.target) && !dropdown.contains(e.target)) dropdown.style.display='none'; });
+
+    // Simple demo: open modal on primary btn
+    document.getElementById('btnPrimary').addEventListener('click', openModal);
+
+    // Theme / accessibility improvements you can add below
+    // TODO: keyboard focus styles, aria attributes, animation polish
+  </script>
+</body>
+</html>

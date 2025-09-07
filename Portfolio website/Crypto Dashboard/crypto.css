@@ -1,0 +1,22 @@
+body {
+  background: #22252C;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+table {
+  width: 80%;
+  margin: 20px auto;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #00BFFF;
+}
+input {
+  padding: 10px;
+  margin: 20px;
+  width: 300px;
+  border: none;
+  border-radius: 6px;
+}
